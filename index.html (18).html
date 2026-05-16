@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأهلي للتسويق الإلكتروني — الباقات التسويقية</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --o:#f15a25;--p:#ec2159;
+  --grad:linear-gradient(135deg,#f15a25,#ec2159);
+  --bg:#090909;--bg2:#121212;--bg3:#1c1c1c;
+  --card:#131313;--card2:#1a1a1a;--card3:#202020;
+  --border:rgba(241,90,37,.16);--border2:rgba(255,255,255,.07);
+  --text:#f0f0f0;--muted:rgba(255,255,255,.45);--dim:rgba(255,255,255,.18);
+  --inp:rgba(255,255,255,.05);--inp-b:rgba(255,255,255,.1);
+  --modal:#141414;--overlay:rgba(0,0,0,.88);
+  --chip:rgba(255,255,255,.04);--chip-b:rgba(255,255,255,.09);
+  --glow1:rgba(241,90,37,.15);--glow2:rgba(236,33,89,.12);
+}
+body.light{
+  --bg:#f3f2f0;--bg2:#fff;--bg3:#ebe9e6;
+  --card:#fff;--card2:#faf9f7;--card3:#f4f3f0;
+  --border:rgba(241,90,37,.2);--border2:rgba(0,0,0,.07);
+  --text:#1a1a1a;--muted:rgba(0,0,0,.45);--dim:rgba(0,0,0,.16);
+  --inp:rgba(0,0,0,.04);--inp-b:rgba(0,0,0,.12);
+  --modal:#fff;--overlay:rgba(0,0,0,.6);
+  --chip:rgba(241,90,37,.05);--chip-b:rgba(241,90,37,.14);
+  --glow1:rgba(241,90,37,.06);--glow2:rgba(236,33,89,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 50% at 15% -5%,var(--glow1) 0%,transparent 55%),
+             radial-gradient(ellipse 60% 40% at 85% 105%,var(--glow2) 0%,transparent 55%);}
+
+/* ── THEME TOGGLE */
+.tt{position:fixed;top:16px;left:16px;z-index:500;display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);border-radius:30px;padding:7px 14px;
+  cursor:pointer;font-size:12px;font-family:inherit;color:var(--muted);transition:all .25s;
+  box-shadow:0 2px 14px rgba(0,0,0,.25);}
+.tt:hover{border-color:var(--o);color:var(--text);}
+.tt-track{width:34px;height:19px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);position:relative;transition:background .3s;}
+.tt-knob{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--grad);transition:right .3s;box-shadow:0 0 5px rgba(241,90,37,.5);}
+body.light .tt-knob{right:17px;}
+
+/* ── HEADER */
+.site-header{position:relative;z-index:10;text-align:center;padding:52px 20px 28px;}
+.logo-mark{display:inline-flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:20px;background:var(--grad);font-size:22px;font-weight:700;color:#fff;margin-bottom:16px;box-shadow:0 0 32px rgba(241,90,37,.5),0 0 64px rgba(236,33,89,.25);animation:pglow 3s ease-in-out infinite;}
+@keyframes pglow{0%,100%{box-shadow:0 0 32px rgba(241,90,37,.5),0 0 64px rgba(236,33,89,.25);}50%{box-shadow:0 0 52px rgba(241,90,37,.8),0 0 100px rgba(236,33,89,.45);}}
+.site-header h1{font-size:clamp(20px,3.8vw,42px);font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin-bottom:6px;}
+.site-header .tagline{color:var(--muted);font-size:13px;font-weight:300;}
+.site-header .co-url{display:inline-block;margin-top:8px;color:var(--muted);font-size:11px;border:1px solid var(--border);border-radius:20px;padding:3px 12px;}
+
+/* ── CATEGORY TABS */
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 20px 28px;position:relative;z-index:10;}
+.cat-tab{padding:9px 20px;border-radius:30px;border:1px solid var(--border2);background:var(--card);color:var(--muted);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:all .25s;}
+.cat-tab:hover{border-color:rgba(241,90,37,.35);color:var(--text);}
+.cat-tab.active{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 20px rgba(241,90,37,.4);}
+
+/* ── MAIN */
+.main{position:relative;z-index:5;max-width:1100px;margin:0 auto;padding:0 18px 80px;}
+
+/* ── CATEGORY SECTION */
+.cat-section{display:none;}
+.cat-section.active{display:block;}
+.cat-title{font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.cat-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(241,90,37,.3),transparent);}
+.cat-subtitle{color:var(--muted);font-size:13px;margin-bottom:18px;}
+
+/* ── PACKAGES GRID */
+.pkgs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:32px;}
+
+/* ── PACKAGE CARD */
+.pkg-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all .28s;position:relative;cursor:pointer;}
+.pkg-card::before{content:'';position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,rgba(241,90,37,.06),rgba(236,33,89,.06));opacity:0;transition:opacity .28s;pointer-events:none;}
+.pkg-card:hover{border-color:rgba(241,90,37,.42);box-shadow:0 8px 40px rgba(241,90,37,.1);transform:translateY(-2px);}
+.pkg-card:hover::before{opacity:1;}
+.pkg-card.open{border-color:rgba(241,90,37,.5);box-shadow:0 8px 40px rgba(241,90,37,.14);}
+
+.pkg-top{padding:20px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.pkg-top-right{display:flex;align-items:flex-start;gap:14px;}
+.pkg-icon{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 4px 14px rgba(241,90,37,.38);}
+.pkg-info .pkg-name{font-size:16px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.pkg-info .pkg-dur{font-size:11px;color:var(--muted);}
+.pkg-pricing{text-align:start;}
+.pkg-price{font-size:20px;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap;}
+.pkg-old{font-size:11px;color:var(--muted);text-decoration:line-through;direction:ltr;}
+.pkg-save{display:inline-block;background:rgba(241,90,37,.1);border:1px solid rgba(241,90,37,.22);color:var(--o);font-size:10px;font-weight:600;padding:2px 9px;border-radius:20px;margin-top:2px;}
+.pkg-arrow{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .3s;color:var(--muted);font-size:11px;flex-shrink:0;margin-top:2px;}
+.pkg-card.open .pkg-arrow{background:var(--grad);border-color:transparent;color:#fff;transform:rotate(180deg);}
+
+/* ── PACKAGE BODY */
+.pkg-body{display:none;padding:0 22px 20px;animation:fadeIn .3s ease;}
+.pkg-card.open .pkg-body{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.pkg-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(241,90,37,.2),transparent);margin-bottom:16px;}
+
+/* ── SUB-PACKAGES */
+.sub-pkgs{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.sub-pkg{background:var(--card2);border:1px solid var(--border2);border-radius:12px;overflow:hidden;transition:border-color .25s;}
+.sub-pkg:hover{border-color:rgba(241,90,37,.28);}
+.sub-pkg-header{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:8px;}
+.sub-pkg-header:hover{background:rgba(241,90,37,.04);}
+.sub-left{display:flex;align-items:center;gap:10px;}
+.sub-dot{width:8px;height:8px;border-radius:50%;background:var(--grad);flex-shrink:0;}
+.sub-name{font-size:13px;font-weight:600;color:var(--text);}
+.sub-meta{font-size:11px;color:var(--muted);}
+.sub-price-badge{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.sub-price{font-size:14px;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap;}
+.sub-old{font-size:10px;color:var(--muted);text-decoration:line-through;direction:ltr;}
+.sub-toggle{width:22px;height:22px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:9px;transition:all .25s;flex-shrink:0;}
+.sub-pkg.open .sub-toggle{background:var(--grad);border-color:transparent;color:#fff;transform:rotate(180deg);}
+
+.sub-body{display:none;padding:0 16px 14px;animation:fadeIn .25s ease;}
+.sub-pkg.open .sub-body{display:block;}
+.sub-items{display:flex;flex-direction:column;gap:5px;}
+.sub-item{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);line-height:1.55;}
+.sub-item::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--o);margin-top:5px;flex-shrink:0;}
+
+/* ── SERVICES LIST IN PACKAGE */
+.pkg-services-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.svc-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:var(--card3);border:1px solid var(--border2);cursor:pointer;transition:all .22s;font-size:13px;color:var(--text);}
+.svc-row:hover{background:rgba(241,90,37,.08);border-color:rgba(241,90,37,.3);}
+.svc-icon{width:26px;height:26px;border-radius:7px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.svc-arr{margin-right:auto;color:var(--muted);font-size:10px;}
+
+/* ── RESULT ROW */
+.pkg-result{padding:11px 15px;border-radius:10px;background:linear-gradient(135deg,rgba(241,90,37,.08),rgba(236,33,89,.08));border:1px solid rgba(241,90,37,.16);font-size:12px;color:var(--text);margin-bottom:12px;}
+.pkg-result span{color:var(--o);font-weight:600;}
+
+/* ── PDF BUTTON */
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:10px;background:var(--grad);border:none;color:#fff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .25s;box-shadow:0 4px 14px rgba(241,90,37,.3);}
+.pdf-btn:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(241,90,37,.45);}
+
+/* ── SERVICE DETAIL MODAL */
+.modal-ov{position:fixed;inset:0;background:var(--overlay);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px);}
+.modal-ov.open{display:flex;}
+.modal-box{background:var(--modal);border:1px solid rgba(241,90,37,.25);border-radius:22px;padding:34px;max-width:500px;width:100%;max-height:85vh;overflow-y:auto;position:relative;box-shadow:0 0 60px rgba(241,90,37,.15);animation:mi .28s ease;}
+@keyframes mi{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-close{position:absolute;top:14px;left:14px;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.modal-close:hover{background:rgba(241,90,37,.1);color:var(--o);}
+.modal-title{font-size:18px;font-weight:700;margin-bottom:4px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.modal-sub{font-size:12px;color:var(--muted);margin-bottom:20px;}
+.det-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.det-list li{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.6;color:var(--text);}
+.det-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--grad);margin-top:7px;flex-shrink:0;}
+
+/* ── PDF MODAL */
+.pdf-ov{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(12px);}
+.pdf-ov.open{display:flex;}
+.pdf-box{background:var(--modal);border:1px solid rgba(241,90,37,.3);border-radius:22px;padding:36px;max-width:500px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 0 80px rgba(241,90,37,.18);animation:mi .28s ease;}
+.pdf-box h2{font-size:18px;font-weight:700;margin-bottom:4px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.pdf-box .pdesc{color:var(--muted);font-size:12px;margin-bottom:18px;line-height:1.6;}
+.pdf-tabs{display:flex;gap:4px;margin-bottom:18px;background:var(--inp);padding:4px;border-radius:12px;}
+.pdf-tab{flex:1;padding:8px 4px;border-radius:9px;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:11px;font-weight:500;cursor:pointer;transition:all .22s;}
+.pdf-tab.active{background:var(--grad);color:#fff;box-shadow:0 2px 8px rgba(241,90,37,.3);}
+.pdf-pane{display:none;}.pdf-pane.active{display:block;}
+.pdf-sec{font-size:10px;font-weight:700;color:var(--o);text-transform:uppercase;letter-spacing:.8px;margin:14px 0 8px;padding-bottom:5px;border-bottom:1px solid rgba(241,90,37,.12);}
+.pdf-f{margin-bottom:10px;}
+.pdf-f label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:4px;}
+.pdf-f input,.pdf-f textarea{width:100%;padding:10px 13px;border-radius:9px;background:var(--inp);border:1px solid var(--inp-b);color:var(--text);font-family:inherit;font-size:13px;outline:none;transition:border-color .2s;}
+.pdf-f input:focus,.pdf-f textarea:focus{border-color:rgba(241,90,37,.45);background:rgba(241,90,37,.04);}
+.pdf-f textarea{resize:vertical;}
+.pdf-btns{display:flex;gap:8px;margin-top:18px;}
+.btn-cancel{flex:1;padding:11px;border-radius:9px;background:var(--inp);border:1px solid var(--inp-b);color:var(--muted);font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;}
+.btn-cancel:hover{color:var(--text);}
+.btn-gen{flex:2;padding:11px;border-radius:9px;background:var(--grad);border:none;color:#fff;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:all .25s;box-shadow:0 4px 14px rgba(241,90,37,.32);display:flex;align-items:center;justify-content:center;gap:7px;}
+.btn-gen:hover:not(:disabled){box-shadow:0 7px 22px rgba(241,90,37,.45);transform:translateY(-1px);}
+.btn-gen:disabled{opacity:.65;cursor:not-allowed;transform:none;}
+.spinner{display:none;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+.btn-gen.loading .spinner{display:block;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── SELECTED PKG PREVIEW IN PDF MODAL */
+.pdf-pkg-preview{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.pdf-pkg-preview .ppname{font-size:14px;font-weight:700;color:var(--text);}
+.pdf-pkg-preview .ppmeta{font-size:11px;color:var(--muted);margin-top:2px;}
+.pdf-pkg-preview .ppprice{font-size:18px;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+@media(max-width:600px){
+  .pkgs-grid{grid-template-columns:1fr;}
+  .cat-tabs{gap:5px;}
+  .cat-tab{font-size:11px;padding:8px 13px;}
+  .tt span.tt-lbl{display:none;}
+}
+</style>
+</head>
+<body>
+
+<button class="tt" onclick="toggleTheme()">
+  <span class="tt-track"><span class="tt-knob"></span></span>
+  <span class="tt-lbl" id="thLbl">وضع النهار</span>
+</button>
+
+<header class="site-header">
+  <div class="logo-mark">ا</div>
+  <h1>الأهلي للتسويق الإلكتروني</h1>
+  <p class="tagline">الباقات التسويقية الاحترافية</p>
+  <span class="co-url">www.al-ahlyagency.com</span>
+</header>
+
+<!-- CATEGORY TABS -->
+<div class="cat-tabs" id="catTabs"></div>
+
+<!-- MAIN CONTENT -->
+<div class="main" id="mainContent"></div>
+
+<!-- SERVICE MODAL -->
+<div class="modal-ov" id="svcModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeSvcModal()">✕</button>
+    <div class="modal-title" id="svcTitle"></div>
+    <div class="modal-sub" id="svcSub"></div>
+    <ul class="det-list" id="svcList"></ul>
+  </div>
+</div>
+
+<!-- PDF MODAL -->
+<div class="pdf-ov" id="pdfModal">
+  <div class="pdf-box">
+    <h2>تصدير عرض السعر</h2>
+    <p class="pdesc">اختر الباقة وأدخل بيانات العميل لتوليد عرض سعر احترافي</p>
+
+    <div class="pdf-pkg-preview" id="pdfPkgPreview">
+      <div><div class="ppname" id="pdfPkgName">—</div><div class="ppmeta" id="pdfPkgMeta">—</div></div>
+      <div class="ppprice" id="pdfPkgPrice">—</div>
+    </div>
+
+    <div class="pdf-tabs">
+      <button class="pdf-tab active" onclick="swTab('client',this)">العميل</button>
+      <button class="pdf-tab" onclick="swTab('custom',this)">تخصيص</button>
+      <button class="pdf-tab" onclick="swTab('company',this)">الشركة</button>
+    </div>
+
+    <div class="pdf-pane active" id="tab-client">
+      <div class="pdf-f"><label>اسم العميل *</label><input id="cName" placeholder="مثال: محمد العمري"/></div>
+      <div class="pdf-f"><label>اسم الشركة / المؤسسة</label><input id="cCompany" placeholder="اختياري"/></div>
+      <div class="pdf-f"><label>التاريخ</label><input id="cDate"/></div>
+      <div class="pdf-f"><label>رقم عرض السعر</label><input id="cOfferNo" placeholder="مثال: Q-2026-001"/></div>
+    </div>
+    <div class="pdf-pane" id="tab-custom">
+      <div class="pdf-f"><label>نص الهيدر (يسار)</label><input id="cusHL" value="Offer"/></div>
+      <div class="pdf-f"><label>اسم الشركة في الهيدر</label><input id="cusHC" value="الأهلي للحلول التسويقية"/></div>
+      <div class="pdf-f"><label>تسمية كارت العميل</label><input id="cusLbl" value="السادة /"/></div>
+      <div class="pdf-f"><label>عنوان الخدمات</label><input id="cusSvc" value="الخدمات المشمولة في الباقة"/></div>
+      <div class="pdf-f"><label>ملاحظة إضافية</label><textarea id="cusNote" rows="3"></textarea></div>
+    </div>
+    <div class="pdf-pane" id="tab-company">
+      <div class="pdf-f"><label>اسم المؤسسة</label><input id="coN" value="مؤسسة أهل التميز للخدمات التسويقية"/></div>
+      <div class="pdf-f"><label>رقم السجل التجاري</label><input id="coR" value="7043033427"/></div>
+      <div class="pdf-f"><label>الممثل المخوّل</label><input id="coRp" value="السيد/ عبدالرحمن عامر خلوفة الشهري"/></div>
+      <div class="pdf-f"><label>العنوان</label><input id="coA" value="الرياض - حي السويدي - Super Office As Suwaidi"/></div>
+      <div class="pdf-f"><label>الهاتف</label><input id="coPh" value="920002058"/></div>
+      <div class="pdf-f"><label>البريد</label><input id="coEm" value="Hello@al-ahlyagency.com"/></div>
+      <div class="pdf-f"><label>الموقع</label><input id="coWb" value="www.al-ahlyagency.com"/></div>
+    </div>
+
+    <div class="pdf-btns">
+      <button class="btn-cancel" onclick="closePdfModal()">إلغاء</button>
+      <button class="btn-gen" id="genBtn" onclick="genPDF()">
+        <span class="spinner"></span>
+        <span class="btn-lbl">توليد PDF</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════
+//  DATA — Full Marketing Packages
+// ════════════════════════════════════════════
+
+// Reusable service definitions
+const SVC = {
+  social:{icon:"📱",name:"Social Media Management",sub:"إدارة منصات التواصل الاجتماعي",items:[
+    "تصميم ونشر محتوى بصري ونصي جذاب يعكس هوية العلامة التجارية",
+    "التخطيط الاستراتيجي وجدولة المنشورات بشكل منتظم ومدروس",
+    "إدارة الرسائل والتعليقات والتفاعل مع الجمهور في الوقت المناسب",
+    "تحليل الأداء وتقديم تقارير شهرية مفصلة بالأرقام والمؤشرات",
+    "بناء مجتمع متفاعل حول العلامة التجارية عبر المنصات المختلفة",
+    "إنشاء تقويم محتوى شهري منسجم مع المناسبات والمواسم"
+  ]},
+  media:{icon:"🎯",name:"Media Buying",sub:"إدارة الحملات الإعلانية المدفوعة",items:[
+    "تخطيط الحملات الإعلانية وتحديد الأهداف القابلة للقياس",
+    "تحديد الجمهور المستهدف بدقة باستخدام أدوات الاستهداف المتقدمة",
+    "تصميم إعلانات بصرية ونصية جذابة لتحقيق أعلى تفاعل",
+    "إدارة الميزانية الإعلانية بكفاءة لتحقيق أفضل عائد (ROI)",
+    "متابعة الأداء اليومي والتحسين المستمر للحملات",
+    "اختبار A/B للإعلانات لاختيار الأنسب وتحقيق نتائج أفضل",
+    "تقارير تفصيلية دورية عن أداء الحملات وتوصيات للتطوير"
+  ]},
+  seo:{icon:"🔍",name:"SEO",sub:"تحسين محركات البحث",items:[
+    "تحليل الكلمات المفتاحية الأكثر فاعلية في مجال عملك",
+    "تحسين المحتوى النصي والوصفي ليتوافق مع معايير محركات البحث",
+    "تحسين البنية التقنية للموقع (سرعة التحميل، الروابط، الخرائط)",
+    "بناء روابط خارجية آمنة وعالية الجودة من مصادر موثوقة",
+    "تحسين الموقع للظهور في نتائج البحث المحلي",
+    "تقارير دورية عن الترتيب في محركات البحث"
+  ]},
+  web:{icon:"💻",name:"Website Management",sub:"إدارة وتطوير الموقع الإلكتروني",items:[
+    "تحسين تجربة المستخدم (UX) لجعل الموقع سهل الاستخدام",
+    "تطوير الواجهة البصرية (UI) لتعكس هوية العلامة التجارية",
+    "ضمان توافق الموقع مع جميع الأجهزة (موبايل، تابلت، كمبيوتر)",
+    "تحديث المحتوى والصور والمنتجات بشكل منتظم",
+    "النسخ الاحتياطي الدوري وحماية الموقع من الاختراقات",
+    "تحليل سلوك الزوار وتقديم توصيات لتحسين رحلة المستخدم"
+  ]},
+  cro:{icon:"📈",name:"CRO",sub:"تحسين معدل التحويل",items:[
+    "تحليل سلوك الزوار داخل الموقع باستخدام خرائط الحرارة",
+    "تحديد نقاط الضعف في مسار التحويل وتقديم حلول فعّالة",
+    "اختبار A/B للصفحات والعناصر للوصول إلى أفضل أداء",
+    "تحسين صفحات الهبوط (Landing Pages) لتحقيق أعلى معدل تحويل",
+    "تحسين عملية الشراء والدفع لتقليل معدل التخلي عن السلة",
+    "رفع نسبة التحويل من زوار إلى عملاء فعليين"
+  ]},
+  payment:{icon:"💳",name:"Payment Gateways",sub:"تفعيل بوابات الدفع الإلكتروني",items:[
+    "تفعيل بوابة مدى (بطاقات البنوك السعودية)",
+    "إعداد STC Pay للدفع السريع عبر الجوال",
+    "ربط Apple Pay لتجربة دفع سلسة على أجهزة Apple",
+    "تفعيل PayPal لاستقبال المدفوعات الدولية",
+    "إعداد Visa و MasterCard لقبول البطاقات العالمية",
+    "تأمين الموقع بشهادة SSL وضمان الامتثال لمعايير PCI"
+  ]},
+  branding:{icon:"✨",name:"Visual Identity & Branding",sub:"بناء هوية بصرية متكاملة",items:[
+    "تصميم الشعار بثلاث نسخ: رمزي، نصي، ومختصر",
+    "اختيار نظام الألوان المناسب لقيم العلامة التجارية",
+    "تحديد الخطوط (Typography) وإرشادات استخدامها",
+    "تصميم Moodboard وBrand Guidelines متكامل",
+    "تحليل السوق والمنافسين لتحديد مكانة مميزة",
+    "صياغة الرؤية والرسالة والقيم الجوهرية للعلامة",
+    "تصميم المطبوعات: بطاقات عمل، أوراق رسمية، أظرف",
+    "Brand Storytelling وتصميم التغليف (Packaging)"
+  ]},
+  content:{icon:"✍️",name:"Content Creation",sub:"إنتاج المحتوى الرقمي",items:[
+    "كتابة مقالات SEO احترافية تعزز ترتيب الموقع",
+    "إنتاج محتوى مرئي: رسوم متحركة، فيديوهات قصيرة",
+    "تصميم إنفوجرافيك جذاب وسهل الفهم",
+    "صياغة نصوص إعلانية مقنعة وفعّالة",
+    "كتابة محتوى قائمة البريد الإلكتروني (Email Marketing)",
+    "إنتاج محتوى Podcast ونصوص صوتية"
+  ]},
+  email:{icon:"📧",name:"Email Marketing",sub:"التسويق عبر البريد الإلكتروني",items:[
+    "بناء قوائم بريدية مستهدفة وتنظيفها",
+    "تصميم قوالب بريد إلكتروني احترافية",
+    "أتمتة حملات البريد الإلكتروني",
+    "اختبار A/B لعناوين الرسائل والمحتوى",
+    "تحليل معدلات الفتح والنقر وتحسينها",
+    "حملات إعادة الاستهداف عبر البريد"
+  ]},
+  analytics:{icon:"📊",name:"Analytics & Reporting",sub:"التحليلات والتقارير",items:[
+    "إعداد Google Analytics وربطه بالموقع",
+    "تقارير أداء شهرية شاملة بالأرقام والمؤشرات",
+    "تحليل الجمهور والسلوك الشرائي",
+    "مقارنة الأداء مع المنافسين",
+    "توصيات استراتيجية مبنية على البيانات",
+    "لوحة تحكم مخصصة لمتابعة النتائج"
+  ]},
+};
+
+// ── CATEGORIES WITH PACKAGES
+const CATS = [
+  {
+    id:'full', label:'الباقات الكاملة', icon:'⚡',
+    desc:'باقات متكاملة تشمل جميع خدمات التسويق الرقمي',
+    pkgs:[
+      {
+        id:'launch', icon:'🚀', name:'باقة الانطلاقة', dur:'30 يوم',
+        price:'2,850', old:'3,400',
+        result:'زيادة المبيعات – رفع الوعي – نتائج قابلة للقياس بأقل تكلفة',
+        svcs:['social','media','seo','web','cro'],
+        subPkgs: null
+      },
+      {
+        id:'profit', icon:'💰', name:'باقة الربح', dur:'شهر (فل باكدج) – شهرين ميديا',
+        price:'5,300', old:'6,800',
+        result:'بناء حضور قوي وتحقيق مبيعات مستقرة',
+        svcs:['social','media','seo','web','cro'],
+        subPkgs: null
+      },
+      {
+        id:'top', icon:'👑', name:'باقة القمة', dur:'90 يوم',
+        price:'6,900', old:'10,100',
+        result:'نتائج واضحة خلال ربع سنة كاملة',
+        svcs:['social','media','seo','web','cro'],
+        subPkgs: null
+      },
+      {
+        id:'excellence', icon:'⭐', name:'باقة التميز', dur:'180 يوم',
+        price:'12,800', old:'19,400',
+        result:'توسع حصتك السوقية خلال نصف سنة',
+        svcs:['social','media','seo','web','cro'],
+        subPkgs: null
+      },
+      {
+        id:'elite', icon:'💎', name:'باقة النخبة', dur:'360 يوم',
+        price:'22,000', old:'25,200',
+        result:'بناء علامة تجارية قوية ومستقرة على مدار العام',
+        svcs:['social','media','seo','web','cro'],
+        subPkgs: null
+      },
+    ]
+  },
+  {
+    id:'social', label:'التواصل الاجتماعي', icon:'📱',
+    desc:'باقات إدارة السوشيال ميديا بمدد مختلفة وخدمات منفصلة',
+    pkgs:[
+      {
+        id:'soc-main', icon:'📱', name:'باقات السوشيال ميديا', dur:'متعددة المدد',
+        price:'من 850', old:'',
+        result:'حضور قوي على منصات التواصل وتفاعل حقيقي مع الجمهور',
+        svcs:['social','content','analytics'],
+        subPkgs:[
+          {name:'باقة أساسية',  dur:'شهر واحد',   price:'850',  old:'1,100', items:['8 منشورات شهرياً','تصميم بصري احترافي','إدارة الرسائل والتعليقات','تقرير أداء شهري']},
+          {name:'باقة متوسطة', dur:'شهر واحد',   price:'1,400', old:'1,800', items:['16 منشوراً شهرياً','تصميم بصري + ريلز','إدارة كاملة للتفاعل','تقرير تفصيلي + توصيات']},
+          {name:'باقة متقدمة', dur:'شهر واحد',   price:'2,200', old:'2,800', items:['24 منشوراً شهرياً','محتوى بصري + فيديو + ريلز','إدارة كاملة + استراتيجية','تقرير تفصيلي + اجتماع شهري']},
+          {name:'باقة 3 أشهر', dur:'ربع سنة',     price:'3,600', old:'4,500', items:['كل مميزات الباقة المتوسطة','استراتيجية محتوى فصلية','خطة نمو متابعين','تقارير دورية كل أسبوعين']},
+          {name:'باقة 6 أشهر', dur:'نصف سنة',     price:'6,500', old:'8,400', items:['كل مميزات الباقة المتقدمة','استراتيجية نمو نصف سنوية','إنتاج محتوى Trending','جلسة استراتيجية كل شهر']},
+          {name:'باقة سنوية',  dur:'سنة كاملة',   price:'11,000',old:'14,400',items:['كل الخدمات السنوية','خطة توسع متكاملة','تقييم ربعي وتعديل الاستراتيجية','أولوية الدعم والاستجابة']},
+        ]
+      },
+    ]
+  },
+  {
+    id:'media', label:'الإعلانات المدفوعة', icon:'🎯',
+    desc:'باقات الميديا باينج وإدارة الحملات الإعلانية',
+    pkgs:[
+      {
+        id:'med-main', icon:'🎯', name:'باقات الميديا باينج', dur:'متعددة المدد',
+        price:'من 1,200', old:'',
+        result:'حملات إعلانية محكمة تحقق أعلى عائد على الاستثمار',
+        svcs:['media','analytics'],
+        subPkgs:[
+          {name:'باقة البداية',   dur:'شهر واحد', price:'1,200', old:'1,600', items:['حتى 3 حملات إعلانية','ميزانية إعلانية حتى 3,000 ريال','استهداف أساسي للجمهور','تقرير أداء أسبوعي']},
+          {name:'باقة النمو',     dur:'شهر واحد', price:'2,000', old:'2,600', items:['حتى 6 حملات إعلانية','ميزانية إعلانية حتى 8,000 ريال','استهداف متقدم + Lookalike','تحسين يومي للحملات','تقرير تفصيلي + توصيات']},
+          {name:'باقة الاحتراف', dur:'شهر واحد', price:'3,500', old:'4,500', items:['حملات غير محدودة','ميزانية إعلانية حتى 20,000 ريال','استراتيجية متكاملة للإعلانات','اختبار A/B مستمر','اجتماع أسبوعي للمراجعة']},
+          {name:'باقة ربع سنة',  dur:'3 أشهر',   price:'5,500', old:'7,000', items:['كل مميزات باقة النمو','استراتيجية إعلانية فصلية','تحسين مستمر للأداء','تقارير مقارنة شهرية']},
+        ]
+      },
+    ]
+  },
+  {
+    id:'seo', label:'SEO', icon:'🔍',
+    desc:'باقات تحسين محركات البحث للظهور في أعلى النتائج',
+    pkgs:[
+      {
+        id:'seo-main', icon:'🔍', name:'باقات تحسين SEO', dur:'متعددة المدد',
+        price:'من 1,500', old:'',
+        result:'ظهور متميز في نتائج البحث وزيادة الزيارات العضوية',
+        svcs:['seo','content','analytics'],
+        subPkgs:[
+          {name:'SEO أساسي',     dur:'شهر واحد',  price:'1,500', old:'2,000', items:['تحليل الكلمات المفتاحية','تحسين 10 صفحات','تحسين السرعة والبنية التقنية','تقرير ترتيب شهري']},
+          {name:'SEO متقدم',     dur:'3 أشهر',    price:'3,800', old:'5,000', items:['تحسين 30 صفحة','بناء روابط خارجية 10 روابط/شهر','محتوى SEO مقالتان/شهر','تقرير ترتيب أسبوعي']},
+          {name:'SEO احترافي',   dur:'6 أشهر',    price:'7,000', old:'9,500', items:['تحسين شامل للموقع','بناء روابط 20 رابط/شهر','محتوى SEO 4 مقالات/شهر','استشارة استراتيجية شهرية']},
+          {name:'SEO سنوي',      dur:'سنة كاملة', price:'12,000',old:'16,000',items:['إدارة SEO كاملة','بناء روابط مستمر','محتوى SEO 6 مقالات/شهر','تقارير ربعية تفصيلية']},
+        ]
+      },
+    ]
+  },
+  {
+    id:'web', label:'المواقع الإلكترونية', icon:'💻',
+    desc:'باقات تطوير وإدارة المواقع وتحسين التحويل',
+    pkgs:[
+      {
+        id:'web-main', icon:'💻', name:'باقات إدارة الموقع', dur:'متعددة المدد',
+        price:'من 800', old:'',
+        result:'موقع سريع واحترافي يحوّل الزوار إلى عملاء',
+        svcs:['web','cro','payment'],
+        subPkgs:[
+          {name:'إدارة أساسية',  dur:'شهر واحد', price:'800',  old:'1,100', items:['تحديث المحتوى والصور','متابعة الأداء الشهري','نسخ احتياطي أسبوعي','دعم تقني 5 أيام/أسبوع']},
+          {name:'إدارة متقدمة',  dur:'شهر واحد', price:'1,600', old:'2,100', items:['تحديث شامل للمحتوى','تحسين سرعة وأداء','CRO أساسي للصفحات','تقرير تحليل شهري']},
+          {name:'تطوير + إدارة', dur:'مشروع كامل',price:'4,500', old:'6,500', items:['إعادة تصميم الواجهة','تطوير صفحات Landing','ربط بوابات الدفع الكاملة','تحسين UX/UI شامل','CRO متقدم']},
+        ]
+      },
+      {
+        id:'webpkg', icon:'🔗', name:'باقة تحسين الموقع والدفع', dur:'خدمة متكاملة',
+        price:'1,800', old:'2,200',
+        result:'موقع سريع آمن ومحوّل مع بوابات دفع متكاملة',
+        svcs:['web','cro','payment'],
+        subPkgs: null
+      },
+    ]
+  },
+  {
+    id:'brand', label:'الهوية البصرية', icon:'✨',
+    desc:'باقات تصميم الهوية البصرية والعلامة التجارية',
+    pkgs:[
+      {
+        id:'brand-main', icon:'✨', name:'باقات الهوية البصرية', dur:'متعددة الخيارات',
+        price:'من 1,200', old:'',
+        result:'هوية بصرية احترافية ومتماسكة تميزك في السوق',
+        svcs:['branding'],
+        subPkgs:[
+          {name:'هوية أساسية',   dur:'10 أيام',   price:'1,200', old:'1,800', items:['تصميم الشعار (نسخة واحدة)','اختيار الألوان والخطوط','بطاقة عمل + ورقة رسمية','ملف مفتوح للشعار']},
+          {name:'هوية متكاملة',  dur:'20 يوم',    price:'2,000', old:'3,500', items:['شعار 3 نسخ (رمزي+نصي+مختصر)','نظام ألوان كامل + Typography','Brand Guidelines شامل','تصميم مطبوعات كاملة','Moodboard + Brand Story']},
+          {name:'هوية شاملة',    dur:'30 يوم',    price:'3,500', old:'5,500', items:['كل مميزات الهوية المتكاملة','تصميم التغليف (Packaging)','Positioning Strategy','تصميم تجربة العميل الكاملة','تسليم ملفات بجميع الصيغ']},
+        ]
+      },
+    ]
+  },
+];
+
+// ════════════════════════════════════════════
+//  RENDER
+// ════════════════════════════════════════════
+let activeCat = 'full';
+let activePdfPkg = null;
+
+function savingAmt(pkg){
+  if(!pkg.old) return 0;
+  const o = parseInt(pkg.old.replace(/,/g,''));
+  const n = parseInt(pkg.price.replace(/,/g,'').replace('من ',''));
+  return isNaN(o)||isNaN(n) ? 0 : (o-n);
+}
+
+function renderCatTabs(){
+  const tabs = document.getElementById('catTabs');
+  CATS.forEach(c=>{
+    const btn = document.createElement('button');
+    btn.className='cat-tab'+(c.id===activeCat?' active':'');
+    btn.innerHTML=`${c.icon} ${c.label}`;
+    btn.onclick=()=>switchCat(c.id, btn);
+    tabs.appendChild(btn);
+  });
+}
+
+function switchCat(id, btn){
+  activeCat=id;
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.cat-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('cat-'+id).classList.add('active');
+}
+
+function renderAll(){
+  const main = document.getElementById('mainContent');
+  CATS.forEach(cat=>{
+    const sec = document.createElement('div');
+    sec.className='cat-section'+(cat.id===activeCat?' active':'');
+    sec.id='cat-'+cat.id;
+
+    let html=`<div class="cat-title">${cat.icon} ${cat.label}</div>
+              <div class="cat-subtitle">${cat.desc}</div>
+              <div class="pkgs-grid">`;
+
+    cat.pkgs.forEach(pkg=>{
+      const sv = savingAmt(pkg);
+      html+=`<div class="pkg-card" id="pkgcard-${pkg.id}">
+        <div class="pkg-top" onclick="togglePkg('${pkg.id}')">
+          <div class="pkg-top-right">
+            <div class="pkg-icon">${pkg.icon}</div>
+            <div class="pkg-info">
+              <div class="pkg-name">${pkg.name}</div>
+              <div class="pkg-dur">📅 ${pkg.dur}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="pkg-pricing">
+              <div class="pkg-price">${pkg.price} ريال</div>
+              ${pkg.old?`<div class="pkg-old">${pkg.old} ريال</div>`:''}
+              ${sv>0?`<div class="pkg-save">وفّر ${sv.toLocaleString()} ريال</div>`:''}
+            </div>
+            <div class="pkg-arrow">▼</div>
+          </div>
+        </div>
+        <div class="pkg-body" id="pkgbody-${pkg.id}">
+          <div class="pkg-divider"></div>
+          ${renderPkgBody(pkg)}
+        </div>
+      </div>`;
+    });
+
+    html+='</div>';
+    sec.innerHTML=html;
+    main.appendChild(sec);
+  });
+}
+
+function renderPkgBody(pkg){
+  let html='';
+
+  // Sub-packages if any
+  if(pkg.subPkgs && pkg.subPkgs.length){
+    html+=`<div style="font-size:11px;color:var(--muted);margin-bottom:10px;font-weight:500;">اختر المدة المناسبة أو تصفح الباقات الفرعية</div>
+    <div class="sub-pkgs">`;
+    pkg.subPkgs.forEach((sp,i)=>{
+      const spId=`${pkg.id}-sub-${i}`;
+      const spSv = sp.old ? parseInt(sp.old.replace(/,/g,''))-parseInt(sp.price.replace(/,/g,'')) : 0;
+      html+=`<div class="sub-pkg" id="subpkg-${spId}">
+        <div class="sub-pkg-header" onclick="toggleSubPkg('${spId}')">
+          <div class="sub-left">
+            <div class="sub-dot"></div>
+            <div>
+              <div class="sub-name">${sp.name}</div>
+              <div class="sub-meta">${sp.dur}</div>
+            </div>
+          </div>
+          <div class="sub-price-badge">
+            <div>
+              <div class="sub-price">${sp.price} ريال</div>
+              ${sp.old?`<div class="sub-old">${sp.old} ريال</div>`:''}
+            </div>
+            ${spSv>0?`<div class="pkg-save" style="font-size:9px;">وفّر ${spSv.toLocaleString()}</div>`:''}
+            <div class="sub-toggle">▼</div>
+          </div>
+        </div>
+        <div class="sub-body">
+          <div class="sub-items">
+            ${sp.items.map(it=>`<div class="sub-item">${it}</div>`).join('')}
+          </div>
+          <button class="pdf-btn" style="margin-top:12px;font-size:11px;" onclick="openPdfFromSub('${pkg.id}','${spId}','${sp.name}','${sp.price}','${sp.dur}')">
+            📄 تصدير عرض السعر
+          </button>
+        </div>
+      </div>`;
+    });
+    html+='</div>';
+  }
+
+  // Services
+  if(pkg.svcs && pkg.svcs.length){
+    html+=`<div style="font-size:11px;color:var(--muted);margin:14px 0 8px;font-weight:500;">الخدمات المشمولة</div>
+    <div class="pkg-services-list">`;
+    pkg.svcs.forEach(sk=>{
+      const s=SVC[sk];
+      html+=`<div class="svc-row" onclick="openSvcModal('${sk}')">
+        <div class="svc-icon">${s.icon}</div>
+        <span>${s.name}</span>
+        <span class="svc-arr">◄</span>
+      </div>`;
+    });
+    html+='</div>';
+  }
+
+  // Result
+  html+=`<div class="pkg-result">🎯 <span>النتيجة المتوقعة:</span> ${pkg.result}</div>`;
+
+  // PDF button (for packages without sub-pkgs, or as overall)
+  if(!pkg.subPkgs){
+    html+=`<button class="pdf-btn" onclick="openPdfModal('${pkg.id}')">📄 تصدير عرض السعر</button>`;
+  }
+
+  return html;
+}
+
+function togglePkg(id){
+  const card = document.getElementById('pkgcard-'+id);
+  card.classList.toggle('open');
+}
+
+function toggleSubPkg(id){
+  event.stopPropagation();
+  const el = document.getElementById('subpkg-'+id);
+  el.classList.toggle('open');
+}
+
+// ════════════════════════════════════════════
+//  SERVICE MODAL
+// ════════════════════════════════════════════
+function openSvcModal(key){
+  event.stopPropagation();
+  const s=SVC[key];
+  document.getElementById('svcTitle').textContent=s.name;
+  document.getElementById('svcSub').textContent=s.sub;
+  document.getElementById('svcList').innerHTML=s.items.map(d=>`<li>${d}</li>`).join('');
+  document.getElementById('svcModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeSvcModal(){
+  document.getElementById('svcModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('svcModal').addEventListener('click',function(e){if(e.target===this)closeSvcModal();});
+
+// ════════════════════════════════════════════
+//  PDF MODAL
+// ════════════════════════════════════════════
+function swTab(name, btn){
+  document.querySelectorAll('.pdf-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.pdf-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+function setDateDefault(){
+  const today=new Date();
+  const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  document.getElementById('cDate').value=`${today.getDate()} ${months[today.getMonth()]} ${today.getFullYear()}`;
+}
+function resetTabs(){
+  document.querySelectorAll('.pdf-tab').forEach((t,i)=>t.classList.toggle('active',i===0));
+  document.querySelectorAll('.pdf-pane').forEach((p,i)=>p.classList.toggle('active',i===0));
+}
+
+function openPdfModal(pkgId){
+  event.stopPropagation();
+  const pkg = CATS.flatMap(c=>c.pkgs).find(p=>p.id===pkgId);
+  if(!pkg) return;
+  activePdfPkg = {id:pkg.id, name:pkg.name, price:pkg.price, dur:pkg.dur, svcs:pkg.svcs, subPkgs:pkg.subPkgs, result:pkg.result};
+  document.getElementById('pdfPkgName').textContent=pkg.name;
+  document.getElementById('pdfPkgMeta').textContent=pkg.dur;
+  document.getElementById('pdfPkgPrice').textContent=pkg.price+' ريال';
+  setDateDefault(); resetTabs();
+  document.getElementById('pdfModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function openPdfFromSub(pkgId, subId, subName, subPrice, subDur){
+  event.stopPropagation();
+  const pkg = CATS.flatMap(c=>c.pkgs).find(p=>p.id===pkgId);
+  const subIdx = parseInt(subId.split('-sub-')[1]);
+  const sp = pkg.subPkgs[subIdx];
+  activePdfPkg = {
+    id:pkgId+'-sub-'+subIdx,
+    name:pkg.name+' — '+subName,
+    price:subPrice, dur:subDur,
+    svcs:pkg.svcs,
+    result:pkg.result,
+    subItems: sp.items,
+    subPkgs: null
+  };
+  document.getElementById('pdfPkgName').textContent=pkg.name+' — '+subName;
+  document.getElementById('pdfPkgMeta').textContent=subDur;
+  document.getElementById('pdfPkgPrice').textContent=subPrice+' ريال';
+  setDateDefault(); resetTabs();
+  document.getElementById('pdfModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closePdfModal(){
+  document.getElementById('pdfModal').classList.remove('open');
+  document.body.style.overflow='';
+  activePdfPkg=null;
+}
+document.getElementById('pdfModal').addEventListener('click',function(e){if(e.target===this)closePdfModal();});
+
+// ════════════════════════════════════════════
+//  PDF GENERATION — Pure Canvas
+// ════════════════════════════════════════════
+const PDC={
+  bg:'#ffffff',bg2:'#f8f7f5',
+  text:'#1a1a1a',mid:'#444',gray:'#777',light:'#aaa',xl:'#ccc',
+  o:'#f15a25',p:'#ec2159',div:'rgba(0,0,0,0.08)',hBg:'#1a1a1a',
+};
+
+function wrapT(ctx,text,maxW){
+  const words=text.split(' '),lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;}
+  if(cur)lines.push(cur);return lines;
+}
+function rr(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
+}
+function rtl(ctx,text,xR,ty,col,sz,wt){
+  ctx.fillStyle=col;ctx.font=`${wt||'normal'} ${sz}px Arial,sans-serif`;
+  ctx.textAlign='right';ctx.fillText(text,xR,ty);ctx.textAlign='left';
+}
+
+function drawPDF(ctx,opts,PW,S,measure){
+  const ML=40*S,MR=PW*S-40*S,IW=MR-ML;
+  const Z=n=>n*S;
+  let y=0;
+  const pkg=opts.pkg, co=opts.co;
+
+  // BG
+  if(!measure){ctx.fillStyle=PDC.bg;ctx.fillRect(0,0,PW*S,16000*S);}
+
+  // ── DARK HEADER
+  const hH=Z(56);
+  if(!measure){
+    ctx.fillStyle=PDC.hBg;ctx.fillRect(0,y,PW*S,hH);
+    const gl=ctx.createLinearGradient(0,0,PW*S,0);
+    gl.addColorStop(0,PDC.o);gl.addColorStop(1,PDC.p);
+    ctx.fillStyle=gl;ctx.fillRect(0,y+hH-Z(3),PW*S,Z(3));
+
+    const hm=y+hH/2;
+    // LEFT
+    ctx.fillStyle='#fff';ctx.font=`700 ${Z(13)}px Arial,sans-serif`;
+    ctx.fillText(opts.hLeft,ML,hm-Z(5));
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.font=`normal ${Z(8.5)}px Arial,sans-serif`;
+    ctx.fillText('Date. '+opts.cDate+(opts.offerNo?' | '+opts.offerNo:''),ML,hm+Z(9));
+    // CENTER
+    ctx.fillStyle='#fff';ctx.font=`700 ${Z(12)}px Arial,sans-serif`;
+    ctx.textAlign='center';ctx.fillText(opts.hCenter,PW*S/2,hm+Z(5));ctx.textAlign='left';
+    // RIGHT: logo
+    const lx=MR-Z(48),ly=y+Z(10),lw=Z(36),lh=Z(34);
+    const lg=ctx.createLinearGradient(lx,ly,lx+lw,ly+lh);
+    lg.addColorStop(0,PDC.o);lg.addColorStop(1,PDC.p);
+    ctx.fillStyle=lg;rr(ctx,lx,ly,lw,lh,Z(8));ctx.fill();
+    ctx.fillStyle='#fff';ctx.font=`700 ${Z(13)}px Arial,sans-serif`;
+    ctx.textAlign='center';ctx.fillText('ال',lx+lw/2,ly+lh*0.64);ctx.textAlign='left';
+    ctx.fillStyle='#fff';ctx.font=`700 ${Z(9.5)}px Arial,sans-serif`;
+    ctx.textAlign='right';ctx.fillText('Al-ahly',MR,hm-Z(3));
+    ctx.fillStyle='rgba(255,255,255,.55)';ctx.font=`normal ${Z(8)}px Arial,sans-serif`;
+    ctx.fillText('Agency',MR,hm+Z(9));ctx.textAlign='left';
+  }
+  y+=hH+Z(14);
+
+  // ── CONTACT BAR
+  const cbH=Z(22);
+  if(!measure){
+    ctx.fillStyle=PDC.bg2;ctx.fillRect(ML,y,IW,cbH);
+    const ctItems=[{l:co.phone,i:'هاتف'},{l:co.email,i:'بريد'},{l:co.website,i:'موقع'}];
+    const cw=IW/3;
+    ctItems.forEach((ci,i)=>{
+      const cx=MR-i*cw;
+      ctx.textAlign='right';
+      ctx.fillStyle=PDC.o;ctx.font=`700 ${Z(7)}px Arial,sans-serif`;ctx.fillText(ci.i,cx-Z(4),y+Z(9));
+      ctx.fillStyle=PDC.mid;ctx.font=`normal ${Z(7.5)}px Arial,sans-serif`;ctx.fillText(ci.l,cx-Z(4),y+Z(18));
+      ctx.textAlign='left';
+      if(i<2){ctx.strokeStyle='rgba(0,0,0,0.07)';ctx.lineWidth=Z(0.5);ctx.beginPath();ctx.moveTo(cx-cw,y+Z(4));ctx.lineTo(cx-cw,y+cbH-Z(4));ctx.stroke();}
+    });
+  }
+  y+=cbH+Z(16);
+
+  // ── CLIENT CARD
+  const clH=opts.cCompany?Z(62):Z(48);
+  if(!measure){
+    ctx.fillStyle=PDC.bg2;rr(ctx,ML,y,IW,clH,Z(10));ctx.fill();
+    ctx.strokeStyle='rgba(241,90,37,0.2)';ctx.lineWidth=Z(1);rr(ctx,ML,y,IW,clH,Z(10));ctx.stroke();
+    const ag=ctx.createLinearGradient(MR,y,MR,y+clH);
+    ag.addColorStop(0,PDC.o);ag.addColorStop(1,PDC.p);
+    ctx.fillStyle=ag;ctx.fillRect(MR-Z(3),y,Z(3),clH);
+    rtl(ctx,opts.cLabel,MR-Z(14),y+Z(16),PDC.o,Z(8.5),'700');
+    rtl(ctx,opts.cName,MR-Z(14),y+Z(32),PDC.text,Z(13),'700');
+    if(opts.cCompany)rtl(ctx,opts.cCompany,MR-Z(14),y+Z(48),PDC.mid,Z(10));
+    ctx.fillStyle=PDC.xl;ctx.font=`normal ${Z(7.5)}px Arial,sans-serif`;
+    ctx.fillText('عرض سعر مُقدَّم إلى',ML+Z(12),y+Z(16));
+  }
+  y+=clH+Z(16);
+
+  // ── PACKAGE CARD
+  const pkH=Z(74);
+  if(!measure){
+    const pb=ctx.createLinearGradient(ML,y,MR,y+pkH);
+    pb.addColorStop(0,'rgba(241,90,37,0.08)');pb.addColorStop(1,'rgba(236,33,89,0.08)');
+    ctx.fillStyle=pb;rr(ctx,ML,y,IW,pkH,Z(12));ctx.fill();
+    ctx.strokeStyle='rgba(241,90,37,0.28)';ctx.lineWidth=Z(1);rr(ctx,ML,y,IW,pkH,Z(12));ctx.stroke();
+
+    rtl(ctx,pkg.name,MR-Z(18),y+Z(29),PDC.o,Z(17),'700');
+    rtl(ctx,pkg.dur,MR-Z(18),y+Z(44),PDC.gray,Z(9.5));
+
+    ctx.fillStyle=PDC.o;ctx.font=`700 ${Z(22)}px Arial,sans-serif`;
+    ctx.fillText(pkg.price+' SAR',ML+Z(18),y+Z(32));
+    if(pkg.old && pkg.old!=''){
+      ctx.fillStyle=PDC.xl;ctx.font=`normal ${Z(10)}px Arial,sans-serif`;
+      const ow=ctx.measureText(pkg.old+' SAR').width;
+      ctx.fillText(pkg.old+' SAR',ML+Z(18),y+Z(48));
+      ctx.strokeStyle=PDC.xl;ctx.lineWidth=Z(1);
+      ctx.beginPath();ctx.moveTo(ML+Z(18),y+Z(44));ctx.lineTo(ML+Z(18)+ow,y+Z(44));ctx.stroke();
+    }
+  }
+  y+=pkH+Z(18);
+
+  // ── SUB-ITEMS (if sub-package)
+  if(pkg.subItems && pkg.subItems.length){
+    if(!measure){
+      rtl(ctx,opts.svcTitle,MR,y,PDC.o,Z(8.5),'700');
+      ctx.strokeStyle=PDC.div;ctx.lineWidth=Z(0.5);
+      ctx.beginPath();ctx.moveTo(ML,y-Z(3));ctx.lineTo(MR-Z(170),y-Z(3));ctx.stroke();
+    }
+    y+=Z(14);
+    pkg.subItems.forEach(item=>{
+      ctx.font=`normal ${Z(9)}px Arial,sans-serif`;
+      const lines=wrapT(ctx,item,IW-Z(24));
+      const ih=(lines.length*Z(12)+Z(5));
+      if(!measure){
+        const dg=ctx.createRadialGradient(MR-Z(8),y+Z(4),0,MR-Z(8),y+Z(4),Z(3));
+        dg.addColorStop(0,PDC.o);dg.addColorStop(1,PDC.p);
+        ctx.fillStyle=dg;ctx.beginPath();ctx.arc(MR-Z(8),y+Z(4),Z(2.5),0,Math.PI*2);ctx.fill();
+        ctx.fillStyle=PDC.mid;ctx.textAlign='right';
+        lines.forEach((l,li)=>ctx.fillText(l,MR-Z(18),y+(li*Z(12)+Z(8))));
+        ctx.textAlign='left';
+      }
+      y+=ih;
+    });
+    y+=Z(10);
+  }
+
+  // ── SERVICES
+  if(pkg.svcs && pkg.svcs.length){
+    if(!measure){
+      const stitle=pkg.subItems?'الخدمات المرتبطة':opts.svcTitle;
+      rtl(ctx,stitle,MR,y,PDC.o,Z(8.5),'700');
+      ctx.strokeStyle=PDC.div;ctx.lineWidth=Z(0.5);
+      ctx.beginPath();ctx.moveTo(ML,y-Z(3));ctx.lineTo(MR-Z(160),y-Z(3));ctx.stroke();
+    }
+    y+=Z(14);
+    pkg.svcs.forEach(sk=>{
+      const sv=SVC[sk];
+      const sbH=Z(30);
+      if(!measure){
+        ctx.fillStyle=PDC.bg2;rr(ctx,ML,y,IW,sbH,Z(8));ctx.fill();
+        ctx.strokeStyle='rgba(241,90,37,0.2)';ctx.lineWidth=Z(0.8);rr(ctx,ML,y,IW,sbH,Z(8));ctx.stroke();
+        const sag=ctx.createLinearGradient(MR,y,MR,y+sbH);
+        sag.addColorStop(0,PDC.o);sag.addColorStop(1,PDC.p);
+        ctx.fillStyle=sag;ctx.fillRect(MR-Z(3),y,Z(3),sbH);
+        rtl(ctx,sv.name,MR-Z(12),y+Z(19),PDC.o,Z(10),'700');
+        ctx.fillStyle=PDC.gray;ctx.font=`normal ${Z(7.5)}px Arial,sans-serif`;
+        ctx.fillText(sv.sub,ML+Z(10),y+Z(19));
+      }
+      y+=sbH+Z(6);
+      sv.items.forEach(det=>{
+        ctx.font=`normal ${Z(8.5)}px Arial,sans-serif`;
+        const lines=wrapT(ctx,det,IW-Z(22));
+        const ih=(lines.length*Z(11)+Z(4));
+        if(!measure){
+          const dg=ctx.createRadialGradient(MR-Z(8),y+Z(3.5),0,MR-Z(8),y+Z(3.5),Z(3));
+          dg.addColorStop(0,PDC.o);dg.addColorStop(1,PDC.p);
+          ctx.fillStyle=dg;ctx.beginPath();ctx.arc(MR-Z(8),y+Z(3.5),Z(2.2),0,Math.PI*2);ctx.fill();
+          ctx.fillStyle=PDC.mid;ctx.textAlign='right';
+          lines.forEach((l,li)=>ctx.fillText(l,MR-Z(17),y+(li*Z(11)+Z(7))));
+          ctx.textAlign='left';
+        }
+        y+=ih;
+      });
+      y+=Z(10);
+    });
+  }
+
+  // ── RESULT
+  ctx.font=`normal ${Z(9)}px Arial,sans-serif`;
+  const rl=wrapT(ctx,pkg.result,IW-Z(36));
+  const rh=(rl.length*Z(13)+Z(26));
+  if(!measure){
+    ctx.fillStyle='rgba(241,90,37,0.07)';rr(ctx,ML,y,IW,rh,Z(10));ctx.fill();
+    ctx.strokeStyle='rgba(241,90,37,0.18)';ctx.lineWidth=Z(0.8);rr(ctx,ML,y,IW,rh,Z(10));ctx.stroke();
+    rtl(ctx,'النتيجة المتوقعة',MR-Z(12),y+Z(14),PDC.o,Z(8),'700');
+    ctx.fillStyle=PDC.mid;ctx.textAlign='right';
+    rl.forEach((l,li)=>ctx.fillText(l,MR-Z(12),y+(li*Z(13)+Z(26))));
+    ctx.textAlign='left';
+  }
+  y+=rh+Z(14);
+
+  // ── NOTE
+  if(opts.note&&opts.note.trim()){
+    ctx.font=`normal ${Z(8.5)}px Arial,sans-serif`;
+    const nl=wrapT(ctx,opts.note.trim(),IW-Z(22));
+    const nh=(nl.length*Z(12)+Z(20));
+    if(!measure){
+      ctx.fillStyle='rgba(0,0,0,0.025)';rr(ctx,ML,y,IW,nh,Z(8));ctx.fill();
+      ctx.strokeStyle=PDC.div;ctx.lineWidth=Z(0.5);rr(ctx,ML,y,IW,nh,Z(8));ctx.stroke();
+      rtl(ctx,'ملاحظة',MR-Z(12),y+Z(13),PDC.o,Z(8),'700');
+      ctx.fillStyle=PDC.mid;ctx.textAlign='right';
+      nl.forEach((l,li)=>ctx.fillText(l,MR-Z(12),y+(li*Z(12)+Z(23))));
+      ctx.textAlign='left';
+    }
+    y+=nh+Z(14);
+  }
+
+  // ── LEGAL
+  const lTxt='السادة / '+co.name+' — سجل تجاري رقم: '+co.reg;
+  ctx.font=`normal ${Z(7.5)}px Arial,sans-serif`;
+  const ll=wrapT(ctx,lTxt,IW);
+  const lh=(ll.length*Z(10)+Z(20));
+  if(!measure){
+    ctx.fillStyle='rgba(0,0,0,0.022)';rr(ctx,ML,y,IW,lh,Z(7));ctx.fill();
+    ctx.strokeStyle=PDC.div;ctx.lineWidth=Z(0.4);rr(ctx,ML,y,IW,lh,Z(7));ctx.stroke();
+    ctx.fillStyle=PDC.gray;ctx.textAlign='right';
+    ll.forEach((l,li)=>ctx.fillText(l,MR-Z(10),y+(li*Z(10)+Z(13))));
+    ctx.fillStyle=PDC.light;
+    ctx.fillText('يمثلها: '+co.rep,MR-Z(10),y+(ll.length*Z(10)+Z(13)));
+    ctx.textAlign='left';
+  }
+  y+=lh+Z(16);
+
+  // ── FOOTER
+  if(!measure){
+    ctx.strokeStyle=PDC.div;ctx.lineWidth=Z(1);
+    ctx.beginPath();ctx.moveTo(ML,y);ctx.lineTo(MR,y);ctx.stroke();
+    y+=Z(12);
+    ctx.fillStyle=PDC.xl;ctx.font=`normal ${Z(7)}px Arial,sans-serif`;
+    ctx.textAlign='right';
+    ctx.fillText(co.name+'  |  '+co.addr+'  |  '+co.phone+'  |  '+co.email,MR,y);
+    ctx.textAlign='left';ctx.fillText('عرض سري — خاص بالعميل',ML,y);
+    y+=Z(16);
+    const fb=ctx.createLinearGradient(0,0,PW*S,0);
+    fb.addColorStop(0,PDC.o);fb.addColorStop(1,PDC.p);
+    ctx.fillStyle=fb;ctx.fillRect(0,y,PW*S,Z(4));
+  }
+  y+=Z(20);
+  return y;
+}
+
+async function genPDF(){
+  if(!activePdfPkg){alert('لم يتم اختيار باقة');return;}
+  const btn=document.getElementById('genBtn');
+  btn.disabled=true;btn.classList.add('loading');
+  btn.querySelector('.btn-lbl').textContent='جاري التوليد...';
+
+  try{
+    await new Promise(r=>setTimeout(r,30));
+    const opts={
+      pkg:activePdfPkg,
+      cName:   document.getElementById('cName').value.trim()||'العميل الكريم',
+      cCompany:document.getElementById('cCompany').value.trim(),
+      cDate:   document.getElementById('cDate').value.trim(),
+      offerNo: document.getElementById('cOfferNo').value.trim(),
+      hLeft:   document.getElementById('cusHL').value.trim()||'Offer',
+      hCenter: document.getElementById('cusHC').value.trim()||'الأهلي للحلول التسويقية',
+      cLabel:  document.getElementById('cusLbl').value.trim()||'السادة /',
+      svcTitle:document.getElementById('cusSvc').value.trim()||'الخدمات المشمولة',
+      note:    document.getElementById('cusNote').value,
+      co:{
+        name:   document.getElementById('coN').value.trim(),
+        reg:    document.getElementById('coR').value.trim(),
+        rep:    document.getElementById('coRp').value.trim(),
+        addr:   document.getElementById('coA').value.trim(),
+        phone:  document.getElementById('coPh').value.trim(),
+        email:  document.getElementById('coEm').value.trim(),
+        website:document.getElementById('coWb').value.trim(),
+      }
+    };
+
+    const PW=794,PH=1123,S=2;
+    const mc=document.createElement('canvas');mc.width=PW*S;mc.height=16000*S;
+    const mCtx=mc.getContext('2d');mCtx.font=`normal ${8.5*S}px Arial,sans-serif`;
+    const totalH=drawPDF(mCtx,opts,PW,S,true);
+
+    const pages=Math.ceil(totalH/(PH*S));
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+
+    for(let p=0;p<pages;p++){
+      if(p>0)pdf.addPage();
+      const c=document.createElement('canvas');c.width=PW*S;c.height=PH*S;
+      const ctx=c.getContext('2d');
+      ctx.save();ctx.rect(0,0,c.width,c.height);ctx.clip();
+      ctx.translate(0,-(p*PH*S));
+      drawPDF(ctx,opts,PW,S,false);
+      ctx.restore();
+      pdf.addImage(c.toDataURL('image/jpeg',0.95),'JPEG',0,0,210,297);
+    }
+
+    const fn=`عرض_سعر_${activePdfPkg.name.replace(/\s|—/g,'_')}_${opts.cName.replace(/\s/g,'_')}.pdf`;
+    pdf.save(fn);
+    closePdfModal();
+  }catch(e){
+    console.error(e);alert('خطأ: '+e.message);
+  }finally{
+    btn.disabled=false;btn.classList.remove('loading');
+    btn.querySelector('.btn-lbl').textContent='توليد PDF';
+  }
+}
+
+// ════════════════════════════════════════════
+//  THEME
+// ════════════════════════════════════════════
+let dark=true;
+function toggleTheme(){
+  dark=!dark;
+  document.body.classList.toggle('light',!dark);
+  document.getElementById('thLbl').textContent=dark?'وضع النهار':'وضع الليل';
+  document.querySelector('.tt-knob').style.right=dark?'2px':'17px';
+}
+
+// ════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════
+renderCatTabs();
+renderAll();
+</script>
+</body>
+</html>
